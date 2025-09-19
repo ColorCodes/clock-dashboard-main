@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+    pre_build:
+        commands:
+            - echo Logging in to Amazon ECR...
+            - printenv >.env
+            - aws ecr get-login-password --region us-west-1 | docker login --username AWS --password-stdin 780338672394.dkr.ecr.us-west-1.amazonaws.com
+    build:
+        commands:
+            - echo Build started on `date`
+            - echo Building the Docker image...
+            - docker build -t clock-dashboard:latest .
+            - docker tag clock-dashboard:latest 780338672394.dkr.ecr.us-west-1.amazonaws.com/clock-dashboard:latest
+    post_build:
+        commands:
+            - echo Build completed on `date`
+            - echo Pushing the Docker image...
+            - docker push 780338672394.dkr.ecr.us-west-1.amazonaws.com/clock-dashboard:latest
+            - printf '[{"name":"%s","imageUri":"%s"}]' clock-dashboard 780338672394.dkr.ecr.us-west-1.amazonaws.com/clock-dashboard:latest > imagedefinitions.json
+
+artifacts:
+    files: imagedefinitions.json

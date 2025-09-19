@@ -1,0 +1,19 @@
+# Frontend reviewers
+/lib/**                               @Adrianas-Insurance/reviewers-frontend
+/public/**                            @Adrianas-Insurance/reviewers-frontend
+/src/**                               @Adrianas-Insurance/reviewers-frontend
+/eslint.config.mjs                    @Adrianas-Insurance/reviewers-frontend
+/next.config.ts                       @Adrianas-Insurance/reviewers-frontend
+/tsconfig.json                        @Adrianas-Insurance/reviewers-frontend
+
+# Config files
+/CODEOWNERS                           @AlanBarbo
+/Dockerfile                           @AlanBarbo
+/.dockerignore                        @AlanBarbo
+/buildspec.yml                        @AlanBarbo
+/docker/**                            @AlanBarbo
+/k8s/**                               @AlanBarbo
+/kustomization.yaml                   @AlanBarbo
+/.github/workflows/**                 @AlanBarbo
+/.env.example                         @AlanBarbo
+/.gitignore                           @AlanBarbo

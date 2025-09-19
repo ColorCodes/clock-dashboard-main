@@ -1,0 +1,17 @@
+services:
+  frontend:
+    build:
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env # Load environment variables from .env file
+
+  backend:
+    build:
+      context: ../clock-backend
+      dockerfile: Dockerfile
+    ports:
+      - "4001:4001"
+    env_file:
+      - .env # Load environment variables from .env file
